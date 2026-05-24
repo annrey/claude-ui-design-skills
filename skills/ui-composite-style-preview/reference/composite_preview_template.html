@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composite Preview Template</title>
+<style>
+:root {
+  --primary: {{PRIMARY}};
+  --surface-default: #ffffff;
+  --surface-card: #ffffff;
+  --text-default: #111111;
+  --text-muted: #666666;
+  --border-default: #dddddd;
+  --border-subtle: #eeeeee;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-section: 4rem;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+  --font-body: system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); background: var(--surface-default); color: var(--text-default); }
+:root.dark {
+  --surface-default: #0a0a0a; --surface-card: #1a1a1a;
+  --text-default: #eee; --text-muted: #666;
+  --border-default: #444; --border-subtle: #333;
+}
+.preview-header { position: sticky; top: 0; z-index: 100; background: var(--surface-card); border-bottom: 1px solid var(--border-subtle); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.preview-content { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+.section { margin-bottom: var(--spacing-section); }
+.section-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1.5rem; }
+.component-row { display: flex; gap: var(--spacing-md); flex-wrap: wrap; align-items: center; }
+.component-card { background: var(--surface-card); border-radius: var(--radius-lg); padding: var(--spacing-lg); box-shadow: var(--shadow-card); border: 1px solid var(--border-subtle); }
+.component-card.full { width: 100%; }
+
+/* Components */
+.btn { display: inline-flex; align-items: center; padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; font-size: 0.875rem; transition: all 0.15s; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-secondary { background: transparent; border-color: var(--border-default); color: var(--text-default); }
+.input { padding: 0.5rem 0.75rem; border: 1px solid var(--border-default); border-radius: var(--radius-sm); font-size: 0.875rem; }
+.input:focus { outline: none; border-color: var(--primary); }
+.badge { display: inline-flex; padding: 0.125rem 0.5rem; font-size: 0.75rem; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="preview-header">
+  <h1>{{PROJECT_NAME}}</h1>
+  <div>
+    <button onclick="document.documentElement.classList.toggle('dark')">Toggle Theme</button>
+  </div>
+</div>
+<div class="preview-content">
+  {{CONTENT}}
+</div>
+</body>
+</html>

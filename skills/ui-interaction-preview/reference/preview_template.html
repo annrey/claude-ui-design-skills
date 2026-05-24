@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaction Preview Template</title>
+<style>
+/* Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; color: #111; padding: 2rem; }
+
+/* Layout */
+.preview-container { max-width: 1200px; margin: 0 auto; }
+.controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; padding: 1rem; background: #fff; border-radius: 8px; }
+.controls button { padding: 0.5rem 1rem; border: 1px solid #ddd; border-radius: 4px; background: #fff; cursor: pointer; }
+.controls button:hover { background: #eee; }
+.controls button.active { background: #0066ff; color: #fff; border-color: #0066ff; }
+
+/* Components grid */
+.component-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.component-card { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+/* State toggles */
+.state-toggler { display: flex; gap: 0.25rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.state-toggler button { font-size: 0.75rem; padding: 0.125rem 0.5rem; border: 1px solid #ddd; border-radius: 4px; background: #fff; cursor: pointer; }
+.state-toggler button.active { background: #0066ff; color: #fff; border-color: #0066ff; }
+
+/* Demo elements */
+.component-demo { min-height: 60px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem; }
+.interactive-element { padding: 0.5rem 1rem; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+
+/* States */
+.state-default {}
+.state-hover { border-color: #0066ff; background: #f0f5ff; }
+.state-active { transform: scale(0.97); border-color: #0044cc; }
+.state-disabled { opacity: 0.5; pointer-events: none; }
+.state-loading { position: relative; color: transparent; }
+.state-loading::after { content: ''; position: absolute; width: 16px; height: 16px; border: 2px solid #ccc; border-top-color: #0066ff; border-radius: 50%; animation: spin 0.6s linear infinite; top: 50%; left: 50%; margin: -8px 0 0 -8px; }
+.state-error { border-color: #ef4444; background: #fef2f2; }
+.state-success { border-color: #22c55e; background: #f0fdf4; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="preview-container">
+<h1>{{TITLE}}</h1>
+<p style="color:#666;margin-bottom:2rem;">{{DESCRIPTION}}</p>
+<div class="controls">
+<button class="active" onclick="setBreakpoint('all')">All</button>
+<button onclick="setBreakpoint('mobile')">Mobile</button>
+<button onclick="setBreakpoint('tablet')">Tablet</button>
+<button onclick="setBreakpoint('desktop')">Desktop</button>
+<button onclick="toggleDarkMode(this)">Toggle Dark</button>
+</div>
+<div class="component-grid">{{COMPONENTS}}</div>
+</div>
+<script>
+function setBreakpoint(size) { 
+    const grid = document.querySelector('.component-grid');
+    document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    const sizes = { mobile: '375px', tablet: '768px', desktop: '1024px', all: '100%' };
+    grid.style.maxWidth = sizes[size] || '100%';
+    grid.style.gridTemplateColumns = size === 'all' ? 'repeat(auto-fill, minmax(300px, 1fr))' : '1fr';
+}
+function toggleDarkMode(btn) {
+    const isDark = document.body.style.background === '#111';
+    document.body.style.background = isDark ? '#f5f5f5' : '#111';
+    document.body.style.color = isDark ? '#111' : '#eee';
+    document.querySelectorAll('.component-card').forEach(c => {
+        c.style.background = isDark ? '#fff' : '#222';
+    });
+    btn.classList.toggle('active');
+}
+</script>
+</body>
+</html>
